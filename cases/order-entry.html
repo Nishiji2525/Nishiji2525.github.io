@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>実例：注文書の転記をラクにした話｜にしじーの業務改善ノート</title>
+<meta name="description" content="取引先から届く注文書を、見ながら手で二重入力していた作業。流れを図にしてムダを見つけ、人は「確認」だけに集中できる形にした実例です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --accent: #1557B0; --ink: #182033; --sub: #3A4458; --line: #C9D8EE; --pale: #EAF2FD; --warm: #FFF1E3; }
+  body { margin: 0; background: #ffffff; font-family: 'M PLUS 1p', sans-serif; color: var(--ink); line-height: 1.8; }
+  a { color: var(--accent); }
+  a:hover { color: #0F4287; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 28px; }
+  header .wrap { max-width: 1120px; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+  .logo { font-weight: 800; font-size: 19px; color: var(--ink); text-decoration: none; }
+  .back { color: var(--sub); text-decoration: none; font-size: 15px; }
+  .hero { background: var(--pale); padding: 64px 0 56px; }
+  .tag { display: inline-block; padding: 2px 12px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; }
+  h1 { margin: 16px 0 0; font-size: clamp(26px, 5vw, 38px); line-height: 1.45; font-weight: 800; }
+  .lead { margin: 16px 0 0; font-size: 17px; color: var(--sub); }
+  section { padding: 56px 0 0; }
+  h2 { margin: 0 0 20px; font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 12px; }
+  h2 .num { flex: 0 0 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 17px; display: inline-flex; align-items: center; justify-content: center; }
+  p { margin: 0 0 14px; }
+  ul.dots { margin: 0; padding-left: 1.2em; }
+  ul.dots li { margin-bottom: 6px; }
+  .flow { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+  .flow li { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .flow li + li { margin-top: 28px; position: relative; }
+  .flow li + li::before { content: "↓"; position: absolute; top: -27px; left: 26px; color: var(--accent); font-weight: 700; }
+  .flow .who { flex: 0 0 auto; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .who.person { background: #E4E7EC; color: var(--sub); }
+  .who.waste { background: #FDE2E1; color: #A8261D; }
+  .who.auto { background: var(--accent); color: #fff; }
+  .who.check { background: var(--warm); color: #9A4D00; }
+  .flow .step { flex: 1 1 auto; }
+  .flow .note { font-size: 13px; color: var(--sub); }
+  .cols { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 8px; }
+  .col { flex: 1 1 300px; border-radius: 16px; padding: 24px; }
+  .col h3 { margin: 0 0 12px; font-size: 18px; }
+  .result { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 8px; }
+  .stat { background: var(--pale); border-radius: 16px; padding: 22px; text-align: center; }
+  .stat .label { font-size: 14px; color: var(--sub); }
+  .stat .value { font-size: 26px; font-weight: 800; color: var(--accent); margin-top: 4px; }
+  .tbd { background: #FFF4B8; padding: 0 4px; border-radius: 4px; }
+  .learn { background: #F6F9FE; border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 20px 24px; }
+  .learn li { margin-bottom: 8px; }
+  .disclaimer { margin-top: 40px; font-size: 13px; color: var(--sub); }
+  .cta { margin: 48px 0 72px; text-align: center; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; }
+  .btn:hover { color: #fff; background: #0F4287; }
+  footer { border-top: 1px solid #E1E7F0; }
+  footer .wrap { max-width: 1120px; padding: 40px 32px; color: var(--sub); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="../">にしじーの業務改善ノート</a>
+    <a class="back" href="../#example">← トップへ戻る</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <span class="tag">実例 01</span>
+      <h1>注文書を見ながらの「二重入力」を、<br>確認だけの仕事にした話</h1>
+      <p class="lead">取引先から届く注文書を、手で何度も打ち直していた作業。流れを図にしてみたら、人がやらなくていい部分がはっきり見えてきました。</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section>
+      <h2><span class="num">1</span>困っていたこと</h2>
+      <p>取引先から届く注文書を見ながら、品名・数量・納期を社内の管理表に手で入力していました。さらに、同じ内容を別のExcelにももう一度入力する必要がありました。</p>
+      <ul class="dots">
+        <li>注文書の形式が取引先ごとにバラバラ</li>
+        <li>同じ内容を2回入力している</li>
+        <li>件数が多い月は、入力だけで残業になる</li>
+        <li>転記ミスがあっても、後の工程になるまで気づきにくい</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">2</span>流れを図にする</h2>
+      <p>まずは今の作業を、1件ずつ順番に書き出しました。</p>
+      <ol class="flow">
+        <li><span class="who person">人</span><span class="step">注文書のPDFを開く</span></li>
+        <li><span class="who waste">ムダ</span><span class="step">品名・数量・納期を見ながら管理表に手入力<br><span class="note">1件あたり約10分</span></span></li>
+        <li><span class="who waste">ムダ</span><span class="step">同じ内容を別のExcelにもう一度入力</span></li>
+        <li><span class="who person">人</span><span class="step">注文書と見比べて、合っているか目で確認</span></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2><span class="num">3</span>ムダはどこ？</h2>
+      <p>図にすると、「人が判断している部分」と「書き写しているだけの部分」がはっきり分かれました。</p>
+      <div class="cols">
+        <div class="col" style="background:#FDF3F2">
+          <h3 style="color:#A8261D">機械に任せられる</h3>
+          <ul class="dots">
+            <li>注文書から項目を読み取る</li>
+            <li>管理表に書き写す</li>
+            <li>別のExcelにもう一度書き写す</li>
+          </ul>
+        </div>
+        <div class="col" style="background:var(--warm)">
+          <h3 style="color:#9A4D00">人に残す</h3>
+          <ul class="dots">
+            <li>読み取り結果が正しいかの確認</li>
+            <li>いつもと違う注文への判断</li>
+            <li>取引先への問い合わせ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">4</span>やったこと</h2>
+      <p>普段使っているExcelのまま、ボタンひとつで動く仕組みを作りました。新しいシステムを入れるのではなく、現場の人がそのまま使えることを優先しました。</p>
+      <ol class="flow">
+        <li><span class="who person">人</span><span class="step">注文書のPDFを決まったフォルダに入れる</span></li>
+        <li><span class="who auto">自動</span><span class="step">ボタンを押すと、品名・数量・納期を読み取って管理表に転記</span></li>
+        <li><span class="who auto">自動</span><span class="step">同じ内容を別のExcelにも同時に出力</span></li>
+        <li><span class="who check">確認</span><span class="step">読み取れなかった項目には色がつくので、人はそこを中心に確認</span></li>
+      </ol>
+      <p style="margin-top:20px">いきなり全部の取引先に広げず、件数の多い取引先から小さく試して、うまくいったら広げていきました。</p>
+    </section>
+
+    <section>
+      <h2><span class="num">5</span>結果</h2>
+      <div class="result">
+        <div class="stat"><div class="label">1件あたりの作業時間</div><div class="value">10分 → 2分</div></div>
+        <div class="stat"><div class="label">1か月で浮いた時間</div><div class="value">約160分</div><div class="label" style="font-size:12px">（8分 × 20日で計算）</div></div>
+        <div class="stat"><div class="label">転記ミス</div><div class="value">ほぼゼロに</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">6</span>学んだこと</h2>
+      <div class="learn">
+        <ul class="dots">
+          <li><strong>全部を自動にしない。</strong>「人は確認だけ」という形にしたほうが、安心して使ってもらえて定着しました。</li>
+          <li><strong>いつものExcelで作る。</strong>新しい画面を覚えなくていいので、現場の抵抗が小さくなります。</li>
+          <li><strong>小さく試す。</strong>件数の多いところから始めると、効果が見えやすく、次に広げやすくなります。</li>
+        </ul>
+      </div>
+      <p class="disclaimer">※ 実際の業務をもとに、特定の会社が分からないよう内容を置き換えています。効果は業務によって変わります。</p>
+    </section>
+
+    <div class="cta">
+      <a class="btn" href="../">トップページへ戻る</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© にしじーの業務改善ノート</div>
+</footer>
+</body>
+</html>
